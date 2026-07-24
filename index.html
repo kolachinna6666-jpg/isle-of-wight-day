@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isle of Wight — A Family Day Out</title>
+<style>
+  :root{
+    color-scheme: light;
+    --sea:#0e7490; --sea-dark:#0b4a5e; --sky:#38bdf8; --sand:#f6ecd8; --coral:#ef7a5b;
+    --teal:#14a89a; --ink:#17282e; --muted:#5f7178; --line:#e7e0d2;
+    --card:#ffffff; --bg:#eaf3f4; --gold:#e0a53f; --plum:#c96fa0; --photo:#2f8f6b;
+    --shadow:0 10px 30px rgba(11,74,94,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;padding:26px 22px 40px;
+    background:
+      radial-gradient(1100px 500px at 12% -8%,#d5edf1 0%,rgba(213,237,241,0) 60%),
+      radial-gradient(900px 500px at 105% 8%,#fbe8de 0%,rgba(251,232,222,0) 55%),
+      var(--bg);
+  }
+  .wrap{max-width:1200px;margin:0 auto}
+  .serif{font-family:Georgia,'Times New Roman',serif}
+
+  header.hero{position:relative;overflow:hidden;border-radius:26px;padding:36px 38px 58px;color:#fff;
+    background:linear-gradient(135deg,#0e7490 0%,#0b4a5e 60%,#0a3b4c 100%);box-shadow:var(--shadow)}
+  .hero .sun{position:absolute;right:44px;top:34px;width:96px;height:96px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#ffe08a,#f6b73c);box-shadow:0 0 60px rgba(246,183,60,.55);opacity:.9}
+  .hero .gull{position:absolute;font-size:22px;opacity:.5}
+  .hero h1{font-size:38px;line-height:1.1;letter-spacing:.3px;margin-bottom:8px;font-weight:700;position:relative}
+  .hero .sub{opacity:.95;font-size:15.5px;max-width:670px;position:relative}
+  .hero .badges{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;position:relative}
+  .badge{background:rgba(255,255,255,.16);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.18)}
+  .clock{background:rgba(255,255,255,.92);color:var(--sea-dark);padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:700;display:inline-block;margin-top:18px;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+  .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;display:block}
+
+  .note-banner{display:flex;gap:12px;align-items:flex-start;background:#fff7e8;border:1px solid #f0dca6;border-radius:14px;padding:13px 16px;margin-top:18px;font-size:13.5px;color:#7a5a12;box-shadow:var(--shadow)}
+  .note-banner b{color:#8a6416}
+  .note-banner .ic{font-size:18px}
+
+  .route{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;margin:16px auto 4px;padding:14px 18px;background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
+  .route .pill{display:flex;align-items:center;gap:7px;font-weight:600;font-size:12.5px;color:var(--ink);padding:5px 11px;border-radius:999px;background:#f4faf9}
+  .route .pill .em{font-size:15px}
+  .route .arw{color:var(--sea);font-size:14px;opacity:.55}
+
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-top:22px}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+  .panel h2{font-size:13.5px;text-transform:uppercase;letter-spacing:1.4px;color:var(--sea);margin-bottom:16px;display:flex;align-items:center;gap:9px}
+  .panel.plumbox{background:linear-gradient(180deg,#fdf5fa,#fbeef5);border:1px solid #f1d6e6}
+  .panel.plumbox h2{color:var(--plum)}
+  .panel.photobox{background:linear-gradient(180deg,#f2faf5,#e7f5ee);border:1px solid #cfe9dc}
+  .panel.photobox h2{color:var(--photo)}
+  .panel.tipbox{background:linear-gradient(180deg,#fffdf6,#fdf6e6);border:1px solid #f0e2bf}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:16px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+  .tl{position:relative}
+  .stop{display:grid;grid-template-columns:70px 1fr;gap:16px;position:relative;padding-bottom:20px;cursor:pointer}
+  .stop:last-child{padding-bottom:0}
+  .stop .time{font-weight:800;color:var(--sea-dark);font-size:15px;text-align:right;padding-top:4px;font-variant-numeric:tabular-nums}
+  .stop .dur{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .rail{position:relative;padding-left:20px}
+  .rail::before{content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 0 0 2px var(--teal),0 2px 6px rgba(0,0,0,.15);z-index:2}
+  .stop:not(:last-child) .rail::after{content:"";position:absolute;left:7px;top:22px;bottom:-20px;width:2px;background:var(--line)}
+  .stop.ferry .rail::before{background:var(--coral);box-shadow:0 0 0 2px var(--coral),0 2px 6px rgba(0,0,0,.15)}
+  .stop.travel .rail::before{background:var(--gold);box-shadow:0 0 0 2px var(--gold),0 2px 6px rgba(0,0,0,.15);width:12px;height:12px;top:10px}
+  .stop.food .rail::before{background:#7cae3e;box-shadow:0 0 0 2px #7cae3e,0 2px 6px rgba(0,0,0,.15)}
+  .stop.plum .rail::before{background:var(--plum);box-shadow:0 0 0 2px var(--plum),0 2px 6px rgba(0,0,0,.15);width:12px;height:12px;top:10px}
+  .card2{position:relative;background:#fcfbf7;border:1px solid var(--line);border-radius:14px;padding:13px 16px 13px 18px;transition:.18s;overflow:hidden}
+  .card2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal)}
+  .stop.ferry .card2::before{background:var(--coral)}
+  .stop.travel .card2::before{background:var(--gold)}
+  .stop.food .card2::before{background:#7cae3e}
+  .stop.plum .card2::before{background:var(--plum)}
+  .stop.opt .card2{background:#fbfcfb;border-style:dashed}
+  .stop:hover .card2{border-color:#cde6e2;transform:translateX(3px);box-shadow:0 6px 16px rgba(11,74,94,.08)}
+  .card2 h3{font-size:16px;margin-bottom:3px;letter-spacing:.2px}
+  .card2 .tag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+  .tag.explore{background:#d3efeb;color:#116b60}
+  .tag.move{background:#f7ecce;color:#8a6416}
+  .tag.boat{background:#fadbd2;color:#a23a26}
+  .tag.food{background:#e6efd4;color:#4e6b1f}
+  .tag.plumt{background:#f6d8e8;color:#a23b78}
+  .tag.opt{background:#e7edf0;color:#516470}
+  .tag.add{background:#dcefe6;color:#1f7d59}
+  .card2 p{font-size:13px;color:var(--muted)}
+  .card2 .bnote{font-size:12px;color:#b1548c;margin-top:7px;font-weight:600;background:#fbeef5;border-radius:8px;padding:6px 9px}
+  .card2 .bnote::before{content:"👶 "}
+  .card2 .pnote{font-size:12px;color:#237a57;margin-top:7px;font-weight:600;background:#e9f6ef;border-radius:8px;padding:6px 9px}
+  .card2 .pnote::before{content:"📸 "}
+
+  .info-item{display:flex;gap:13px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .info-item:last-child{border-bottom:0}
+  .info-item .ic{font-size:19px;width:26px;text-align:center}
+  .info-item b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:1px}
+  .x10{list-style:none;font-size:13.5px}
+  .x10 li{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .x10 li:last-child{border:0}
+  .x10 .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--sea);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .x10 li.today .n{background:var(--gold)}
+  .x10 .t{font-weight:600}
+  .x10 .whereat{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+  .x10 .chip{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#8a6416;background:#f7ecce;padding:1px 7px;border-radius:6px;margin-left:auto;white-space:nowrap;align-self:center}
+  .photolist{list-style:none;font-size:13.5px}
+  .photolist li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--line)}
+  .photolist li:last-child{border:0}
+  .photolist li::before{content:"📷";position:absolute;left:0;font-size:12px}
+  .photolist b{color:#237a57}
+  .photolist .w{display:block;font-size:11.5px;color:var(--muted)}
+  ul.tips{list-style:none;font-size:13.5px}
+  ul.tips li{padding:8px 0 8px 26px;position:relative;color:#3a4a50;border-bottom:1px dashed var(--line)}
+  ul.tips li:last-child{border:0}
+  ul.tips.b li::before{content:"👶";position:absolute;left:0;font-size:12px}
+  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.8}
+  .foot a{color:var(--sea);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="sun"></div>
+    <span class="gull" style="left:38px;top:30px">𓅨</span>
+    <span class="gull" style="left:120px;top:52px;font-size:16px">𓅨</span>
+    <h1 class="serif">Isle of Wight<br>A Family Day Out</h1>
+    <p class="sub">Nine of the Island's best attractions on one west-to-east route by car — with nature photo spots along the way. Pick roughly five for a relaxed day with the baby.</p>
+    <div class="badges">
+      <span class="badge">🚗 By car · Wightlink ferry</span>
+      <span class="badge">⭐ 9 attractions on the route</span>
+      <span class="badge">📸 Nature photo spots</span>
+    </div>
+    <div class="clock" id="clock">🕘 Plan your day</div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,32 C240,64 480,0 720,20 C960,40 1200,66 1440,30 L1440,60 L0,60 Z" fill="#eaf3f4"/></svg>
+  </header>
+
+  <div class="note-banner">
+    <span class="ic">⏰</span>
+    <div><b>Choose ~5 of the 9.</b> All nine sit on one logical west-to-east line, but most attractions close 5–6pm, so you can't fit them all in a day with a little one. The four headline stops (Needles, Tapnell, Steam Railway, Monkey Haven) make a great core; the four marked <b>⚪ optional</b> are easy swaps or drop-ins if you're ahead of schedule.</div>
+  </div>
+
+  <div class="route">
+    <span class="pill"><span class="em">⛴</span>Fishbourne</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🪨</span>Needles</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🐐</span>Tapnell</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🦪</span>IW Pearl</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🌿</span>Ventnor</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🏡</span>Godshill</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🌊</span>Shanklin</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🚂</span>Steam Rly</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🐒</span>Monkey Haven</span><span class="arw">→</span>
+    <span class="pill"><span class="em">👑</span>Osborne</span><span class="arw">→</span>
+    <span class="pill"><span class="em">🌅</span>Home</span>
+  </div>
+
+  <div class="grid">
+    <!-- TIMELINE -->
+    <div class="panel">
+      <h2>🗺 The Route, West → East</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#ef7a5b"></i>Ferry</span>
+        <span><i class="dot" style="background:#14a89a"></i>Attraction</span>
+        <span><i class="dot" style="background:#e0a53f"></i>Drive</span>
+        <span><i class="dot" style="background:#7cae3e"></i>Food</span>
+        <span>⚪ Optional</span>
+        <span style="margin-left:auto;color:#8a6416">Tap a stop to tick it off ✓</span>
+      </div>
+      <div class="tl" id="timeline">
+
+        <div class="stop ferry">
+          <div class="time">09:20<span class="dur">~45 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Car ferry: Portsmouth → Fishbourne <span class="tag boat">Ferry</span></h3>
+            <p>Wightlink car ferry from Portsmouth (Gunwharf). Arrive ~30–45 min early to load.</p>
+            <div class="bnote">Feed &amp; change before boarding; baby-change on board and a calm crossing.</div>
+          </div></div>
+        </div>
+
+        <div class="stop travel">
+          <div class="time">10:05<span class="dur">~45 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Drive Fishbourne → The Needles <span class="tag move">Drive</span></h3>
+            <p>Straight across to the west while everyone's fresh. Park at the Needles Landmark Attraction.</p>
+            <div class="bnote">Perfect first car-nap.</div>
+          </div></div>
+        </div>
+
+        <div class="stop">
+          <div class="time">10:50<span class="dur">1 hr</span></div>
+          <div class="rail"><div class="card2">
+            <h3>The Needles Landmark Attraction <span class="tag explore">#1</span></h3>
+            <p>The Island's signature chalk stacks &amp; lighthouse, the coloured sands of Alum Bay, sweets &amp; glass-making and a chairlift to the beach.</p>
+            <div class="pnote">Photo spots: the Needles &amp; lighthouse from the clifftop, the rainbow cliffs of Alum Bay, and a short walk up Tennyson Down for sweeping sea views.</div>
+            <div class="bnote">Clifftop viewpoints are pram-friendly; the chairlift has infant age/height rules.</div>
+          </div></div>
+        </div>
+
+        <div class="stop travel">
+          <div class="time">11:50<span class="dur">~20 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Drive → Tapnell Farm (via Military Road) <span class="tag move">Drive</span></h3>
+            <p>One of England's great coast roads.</p>
+            <div class="pnote">Photo spots: Freshwater Bay's little cove and the golden cliffs above Compton Bay — quick lay-by stops right on the route.</div>
+          </div></div>
+        </div>
+
+        <div class="stop food">
+          <div class="time">12:10<span class="dur">1 hr 10</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Tapnell Farm Park + lunch <span class="tag explore">#2</span></h3>
+            <p>Wallabies, meerkats, goats and big indoor &amp; outdoor play — brilliant for little ones. Lunch at the on-site café.</p>
+            <div class="bnote">Flat, buggy-friendly, baby-change &amp; family café — a good place to slow the pace.</div>
+          </div></div>
+        </div>
+
+        <div class="stop opt travel">
+          <div class="time">13:20<span class="dur">~20 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Drive → Isle of Wight Pearl <span class="tag move">Drive</span></h3>
+            <p>Back onto the Military Road along the south-west coast.</p>
+            <div class="pnote">Photo spot: pull in at Compton Bay for surf, cliffs and (at low tide) dinosaur footprints.</div>
+          </div></div>
+        </div>
+
+        <div class="stop opt">
+          <div class="time">13:40<span class="dur">30 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Isle of Wight Pearl <span class="tag add">＋ added</span> <span class="tag opt">⚪ optional</span></h3>
+            <p>Clifftop pearl showroom with one of the best sea-view coffee stops on the Island — a quick, easy browse.</p>
+            <div class="pnote">Photo spot: the panoramic Brighstone Bay view from the terrace.</div>
+          </div></div>
+        </div>
+
+        <div class="stop opt travel">
+          <div class="time">14:10<span class="dur">~20 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Drive → Ventnor Botanic Garden <span class="tag move">Drive</span></h3>
+            <p>Along the south coast to the Island's sub-tropical garden.</p>
+          </div></div>
+        </div>
+
+        <div class="stop opt">
+          <div class="time">14:30<span class="dur">45 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Ventnor Botanic Garden <span class="tag add">＋ added</span> <span class="tag opt">⚪ optional</span></h3>
+            <p>Wide, smooth paths through a sub-tropical microclimate — the most buggy-friendly stop, with a café and shade.</p>
+            <div class="pnote">Photo spots: the palm-lined Mediterranean terraces and exotic planting.</div>
+            <div class="bnote">On-site baby-change &amp; café; flat paths and grass for a blanket.</div>
+          </div></div>
+        </div>
+
+        <div class="stop opt travel">
+          <div class="time">15:15<span class="dur">~15 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Drive → Godshill <span class="tag move">Drive</span></h3>
+            <p>Pretty inland drive to the Island's most photographed village.</p>
+          </div></div>
+        </div>
+
+        <div class="stop opt">
+          <div class="time">15:30<span class="dur">35 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Godshill &amp; Model Village <span class="tag add">＋ added</span> <span class="tag opt">⚪ optional</span></h3>
+            <p>Thatched-cottage fairytale village and the charming Model Village gardens.</p>
+            <div class="pnote">Photo spot: the classic thatched cottages with the church on the hill behind.</div>
+            <div class="bnote">Mostly buggy-accessible; café with facilities.</div>
+          </div></div>
+        </div>
+
+        <div class="stop opt travel">
+          <div class="time">16:05<span class="dur">~15 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Drive → Shanklin <span class="tag move">Drive</span></h3>
+            <p>Short hop to the south-east coast.</p>
+          </div></div>
+        </div>
+
+        <div class="stop opt">
+          <div class="time">16:20<span class="dur">30 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Shanklin Chine &amp; Old Village <span class="tag add">＋ added</span> <span class="tag opt">⚪ optional</span></h3>
+            <p>Thatched Old Village and a flat seafront esplanade. (The Chine gorge itself has steps.)</p>
+            <div class="pnote">Photo spots: the leafy Chine waterfall and the thatched Old Village lane.</div>
+            <div class="bnote">Old Village &amp; esplanade are pram-friendly; use a carrier for the Chine steps.</div>
+          </div></div>
+        </div>
+
+        <div class="stop travel">
+          <div class="time">16:50<span class="dur">~20 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Drive → Isle of Wight Steam Railway <span class="tag move">Drive</span></h3>
+            <p>Countryside drive to Havenstreet (check the last-train time before you go).</p>
+          </div></div>
+        </div>
+
+        <div class="stop">
+          <div class="time">17:10<span class="dur">45 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Isle of Wight Steam Railway <span class="tag explore">#3</span></h3>
+            <p>A nostalgic ride in restored vintage carriages through the woods, plus the station café and woodland walk.</p>
+            <div class="pnote">Photo spot: steam &amp; vintage carriages against the trees at Havenstreet.</div>
+            <div class="bnote">Buggies welcome on board (fold if busy); a relaxing sit-down ride.</div>
+          </div></div>
+        </div>
+
+        <div class="stop">
+          <div class="time">17:55<span class="dur">30 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Monkey Haven <span class="tag explore">#4</span></h3>
+            <p>Award-winning primate rescue — gibbons, meerkats, owls &amp; snakes. Compact and easy. <em>(Check closing time — often ~5pm; swap earlier if needed.)</em></p>
+            <div class="bnote">Very pram-friendly &amp; compact, with a café.</div>
+          </div></div>
+        </div>
+
+        <div class="stop opt">
+          <div class="time">—<span class="dur">if time</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Osborne House <span class="tag add">＋ added</span> <span class="tag opt">⚪ optional</span></h3>
+            <p>Queen Victoria's grand seaside house &amp; gardens in East Cowes — a royal residence, not a castle. Right by Fishbourne, so it slots in near the end if you're ahead. <em>(Grounds usually close ~6pm.)</em></p>
+            <div class="pnote">Photo spots: the Italianate terraces, the walled garden and the private beach.</div>
+            <div class="bnote">Grounds are buggy-friendly with plenty of space to roam.</div>
+          </div></div>
+        </div>
+
+        <div class="stop plum">
+          <div class="time">18:15<span class="dur">45 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Ferry check-in &amp; wind-down <span class="tag plumt">Pit stop</span></h3>
+            <p>Load early, final change and feed so the trip home is calm.</p>
+            <div class="bnote">Milk/snacks &amp; a comforter ready for the boat.</div>
+          </div></div>
+        </div>
+
+        <div class="stop ferry">
+          <div class="time">19:00<span class="dur">~45 min</span></div>
+          <div class="rail"><div class="card2">
+            <h3>Return car ferry: Fishbourne → Portsmouth <span class="tag boat">Ferry</span></h3>
+            <p>Settle in and enjoy the Solent on the way home. 🌅</p>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SIDE -->
+    <div>
+      <div class="panel photobox" style="margin-bottom:22px">
+        <h2>📸 Nature Photo Spots</h2>
+        <ul class="photolist">
+          <li><b>Alum Bay coloured cliffs</b><span class="w">rainbow sand cliffs &amp; the Needles · West</span></li>
+          <li><b>Tennyson Down</b><span class="w">sweeping chalk-clifftop sea views · West</span></li>
+          <li><b>Freshwater Bay</b><span class="w">dramatic little cove · West</span></li>
+          <li><b>Compton Bay &amp; Military Road</b><span class="w">golden cliffs, surf &amp; dino footprints · SW</span></li>
+          <li><b>Brighstone Bay view</b><span class="w">panorama from Isle of Wight Pearl · SW</span></li>
+          <li><b>Ventnor Botanic Garden</b><span class="w">palm terraces &amp; exotic planting · South</span></li>
+          <li><b>Godshill village</b><span class="w">thatched cottages below the church · Central</span></li>
+        </ul>
+      </div>
+
+      <div class="panel" style="margin-bottom:22px">
+        <h2>⭐ Top 10 Attractions</h2>
+        <ul class="x10">
+          <li class="today"><span class="n">1</span><span><span class="t">The Needles</span><span class="whereat">Alum Bay · West</span></span><span class="chip">Core</span></li>
+          <li class="today"><span class="n">2</span><span><span class="t">Tapnell Farm Park</span><span class="whereat">Near Yarmouth · West</span></span><span class="chip">Core</span></li>
+          <li class="today"><span class="n">3</span><span><span class="t">Isle of Wight Steam Railway</span><span class="whereat">Havenstreet · Central</span></span><span class="chip">Core</span></li>
+          <li class="today"><span class="n">4</span><span><span class="t">Monkey Haven</span><span class="whereat">Newport · Central</span></span><span class="chip">Core</span></li>
+          <li class="today"><span class="n">5</span><span><span class="t">Isle of Wight Pearl</span><span class="whereat">Brighstone · SW coast</span></span><span class="chip">＋ added</span></li>
+          <li class="today"><span class="n">6</span><span><span class="t">Ventnor Botanic Garden</span><span class="whereat">Ventnor · South</span></span><span class="chip">＋ added</span></li>
+          <li class="today"><span class="n">7</span><span><span class="t">Godshill &amp; Model Village</span><span class="whereat">Godshill · Central-S</span></span><span class="chip">＋ added</span></li>
+          <li class="today"><span class="n">8</span><span><span class="t">Shanklin Chine &amp; Old Village</span><span class="whereat">Shanklin · SE</span></span><span class="chip">＋ added</span></li>
+          <li class="today"><span class="n">9</span><span><span class="t">Osborne House</span><span class="whereat">East Cowes · NE (royal house)</span></span><span class="chip">＋ added</span></li>
+          <li><span class="n">10</span><span><span class="t">Robin Hill Adventure Park</span><span class="whereat">Downend · Central</span></span></li>
+        </ul>
+        <p style="font-size:11.5px;color:var(--muted);margin-top:10px">Gold = on today's route (9 of 10). Robin Hill is the one spare for a second visit.</p>
+      </div>
+
+      <div class="panel plumbox" style="margin-bottom:22px">
+        <h2>👶 Family Checklist</h2>
+        <ul class="tips b">
+          <li><b>Buggy-friendly:</b> Tapnell, Ventnor Botanic Garden, Steam Railway, Monkey Haven &amp; Osborne grounds. Carrier for Shanklin Chine &amp; the Needles chairlift.</li>
+          <li><b>Baby-change:</b> ferry &amp; boat, Needles, Tapnell, Ventnor Botanic Garden, Havenstreet, Monkey Haven.</li>
+          <li><b>Feeds &amp; naps:</b> lunch at Tapnell, café stops, plus the longer drives timed for car naps.</li>
+          <li><b>Keep it kind:</b> genuinely pick ~5 stops — a happy baby beats a full checklist.</li>
+        </ul>
+      </div>
+
+      <div class="panel tipbox">
+        <h2>⚓ Key Info &amp; Budget</h2>
+        <div class="info-item"><span class="ic">🚗</span><div><b>Ferry</b>09:20 Portsmouth → Fishbourne · 19:00 return (~45 min each)</div></div>
+        <div class="info-item"><span class="ic">⏰</span><div><b>Opening hours</b>most attractions close 5–6pm — do animal parks &amp; gardens earlier</div></div>
+        <div class="info-item"><span class="ic">🎟</span><div><b>Book ahead</b>ferry + Needles / Tapnell / Steam Railway online</div></div>
+        <div class="info-item"><span class="ic">💷</span><div><b>Rough budget</b>~£200–320 for a family (ferry + 5 attractions + food)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">
+    Attractions from Visit Isle of Wight · Portsmouth ⇄ Isle of Wight family day by car · times approximate — check operators &amp; opening hours before travelling.<br>
+    Sources: <a href="https://www.visitisleofwight.co.uk/things-to-do">Visit Isle of Wight — Things to Do</a> ·
+    <a href="https://www.theneedles.co.uk">The Needles</a> ·
+    <a href="https://tapnellfarm.com/play">Tapnell Farm Park</a> ·
+    <a href="https://www.botanic.co.uk">Ventnor Botanic Garden</a> ·
+    <a href="https://www.wightlink.co.uk/plan-your-journey/routes/portsmouth-fishbourne-route">Wightlink</a>
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll('.stop').forEach(function(s){
+    s.addEventListener('click',function(){
+      s.classList.toggle('checked');
+      var c=s.querySelector('.card2');
+      if(s.classList.contains('checked')){ c.style.opacity=.5; s.querySelector('h3').style.textDecoration='line-through'; }
+      else{ c.style.opacity=1; s.querySelector('h3').style.textDecoration='none'; }
+    });
+  });
+  var el=document.getElementById('clock');
+  function upd(){
+    var n=new Date(), h=n.getHours(), m=n.getMinutes();
+    var hhmm=('0'+h).slice(-2)+':'+('0'+m).slice(-2), t=h*60+m, msg='🕘 Plan your day';
+    if(t>=560&&t<605) msg='⛴ On the car ferry to Fishbourne';
+    else if(t>=605&&t<650) msg='🚗 Driving west to the Needles';
+    else if(t>=650&&t<710) msg='🪨 The Needles & Alum Bay';
+    else if(t>=710&&t<730) msg='📸 Military Road photo stops';
+    else if(t>=730&&t<800) msg='🐐 Tapnell Farm Park & lunch';
+    else if(t>=800&&t<870) msg='🦪 South-west coast & IW Pearl';
+    else if(t>=870&&t<915) msg='🌿 Ventnor Botanic Garden';
+    else if(t>=915&&t<965) msg='🏡 Godshill village';
+    else if(t>=965&&t<1010) msg='🌊 Shanklin Old Village';
+    else if(t>=1010&&t<1075) msg='🚂 Steam Railway & Monkey Haven';
+    else if(t>=1075&&t<1140) msg='🍼 Wind-down & check-in';
+    else if(t>=1140&&t<1185) msg='🌅 Ferry home!';
+    el.textContent=msg+'  ·  now '+hhmm;
+  }
+  upd(); setInterval(upd,30000);
+</script>
+</body>
+</html>
