@@ -128,6 +128,25 @@
   .navlist a:hover{color:var(--sea)}
   .navlist a .pin{font-size:14px}
   .navlist a .arrow{margin-left:auto;color:var(--sea);font-weight:800;font-size:15px}
+
+  .funsec{background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow);margin-top:22px}
+  .funsec h2{font-size:14px;text-transform:uppercase;letter-spacing:1.2px;color:var(--coral);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px}
+  .gtile{border-radius:16px;padding:18px 12px;color:#fff;text-align:center;min-height:124px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.12);transition:.18s}
+  .gtile:hover{transform:translateY(-3px) scale(1.02)}
+  .gtile .big{font-size:42px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22))}
+  .gtile .gname{font-weight:800;font-size:15px}
+  .gtile .gsub{font-size:11.5px;opacity:.96;margin-top:3px}
+  .gtile.g1{background:linear-gradient(135deg,#f6a13c,#ef6f5b)}
+  .gtile.g2{background:linear-gradient(135deg,#3fb27f,#2a9d8f)}
+  .gtile.g3{background:linear-gradient(135deg,#5aa9e6,#3d7bd6)}
+  .gtile.g4{background:linear-gradient(135deg,#c96fa0,#a4508b)}
+  .gtile.g5{background:linear-gradient(135deg,#8cc152,#4e8b3a)}
+  .gtile.g6{background:linear-gradient(135deg,#f2c14e,#e0932f)}
+  .ispy{list-style:none;font-size:14px}
+  .ispy li{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:center}
+  .ispy li:last-child{border:0}
+  .ispy .box{flex:0 0 18px;height:18px;border:2px solid #9cc4e6;border-radius:5px}
 </style>
 </head>
 <body>
@@ -165,6 +184,19 @@
     <span class="pill"><span class="em">🐒</span>Monkey Haven</span><span class="arw">→</span>
     <span class="pill"><span class="em">👑</span>Osborne</span><span class="arw">→</span>
     <span class="pill"><span class="em">🌅</span>Home</span>
+  </div>
+
+  <div class="funsec">
+    <h2>🎡 Fun Stops — Go or Skip? (it's just one day!)</h2>
+    <div class="gallery">
+      <div class="gtile g1"><div class="big">🪨🌈</div><div class="gname">The Needles</div><div class="gsub">⭐ Must-do · rainbow cliffs &amp; chairlift</div></div>
+      <div class="gtile g2"><div class="big">🐐🦘</div><div class="gname">Tapnell Farm</div><div class="gsub">⭐ Must-do · best for the baby</div></div>
+      <div class="gtile g3"><div class="big">🚂💨</div><div class="gname">Steam Railway</div><div class="gsub">👍 If time · comfy woodland ride</div></div>
+      <div class="gtile g4"><div class="big">🐒🦉</div><div class="gname">Monkey Haven</div><div class="gsub">👍 If time · quick &amp; giggly</div></div>
+      <div class="gtile g5"><div class="big">🌴🦎</div><div class="gname">Ventnor Garden</div><div class="gsub">👍 If time · buggy-friendly jungle</div></div>
+      <div class="gtile g6"><div class="big">🏡✨</div><div class="gname">Godshill</div><div class="gsub">⏭ Optional · tiny model village</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px">⭐ Must-do &nbsp;·&nbsp; 👍 Do if you're ahead of schedule &nbsp;·&nbsp; ⏭ Skip happily if the baby needs a break. Also nearby if you swap: 👑 Osborne House, 🌊 Shanklin, 🦪 IW Pearl, 🎢 Robin Hill.</p>
   </div>
 
   <div class="grid">
@@ -404,6 +436,20 @@
           <li><span class="n">10</span><span><span class="t">Robin Hill Adventure Park</span><span class="whereat">Downend · Central</span></span></li>
         </ul>
         <p style="font-size:11.5px;color:var(--muted);margin-top:10px">Gold = on today's route (9 of 10). Robin Hill is the one spare for a second visit.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom:22px;background:linear-gradient(180deg,#eef8ff,#e2f0fb);border:1px solid #cfe4f5">
+        <h2 style="color:#2f6db0">👀 Kids' I-Spy on the Island</h2>
+        <ul class="ispy">
+          <li><span class="box"></span>🪨 The three Needles rocks</li>
+          <li><span class="box"></span>🌈 Rainbow-coloured cliffs</li>
+          <li><span class="box"></span>🦘 A wallaby or a goat</li>
+          <li><span class="box"></span>🚂 A puffing steam train</li>
+          <li><span class="box"></span>🐒 A cheeky monkey &amp; 🦉 an owl</li>
+          <li><span class="box"></span>⛴ A great big ferry</li>
+          <li><span class="box"></span>🍦 An ice cream (yum!)</li>
+          <li><span class="box"></span>🌊 The sparkly blue sea</li>
+        </ul>
       </div>
 
       <div class="panel plumbox" style="margin-bottom:22px">
