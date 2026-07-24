@@ -13,6 +13,7 @@
     --shadow:0 10px 30px rgba(11,74,94,.10);
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  html{zoom:1.12}
   body{
     font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;padding:26px 22px 40px;
     background:
@@ -118,6 +119,15 @@
   .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;line-height:1.8}
   .foot a{color:var(--sea);text-decoration:none}
   .foot a:hover{text-decoration:underline}
+  .navbtn{display:block;text-align:center;background:var(--sea);color:#fff;text-decoration:none;font-weight:700;padding:11px;border-radius:12px;margin-bottom:12px;font-size:14px}
+  .navbtn:hover{background:var(--sea-dark)}
+  .navlist{list-style:none;font-size:13.5px}
+  .navlist li{border-bottom:1px dashed var(--line)}
+  .navlist li:last-child{border:0}
+  .navlist a{display:flex;align-items:center;gap:10px;padding:9px 4px;color:var(--ink);text-decoration:none;font-weight:600}
+  .navlist a:hover{color:var(--sea)}
+  .navlist a .pin{font-size:14px}
+  .navlist a .arrow{margin-left:auto;color:var(--sea);font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
@@ -175,7 +185,7 @@
           <div class="time">09:20<span class="dur">~45 min</span></div>
           <div class="rail"><div class="card2">
             <h3>Car ferry: Portsmouth → Fishbourne <span class="tag boat">Ferry</span></h3>
-            <p>Wightlink car ferry from Portsmouth (Gunwharf). Arrive ~30–45 min early to load.</p>
+            <p><b>Reach the port between 08:20 and 08:50</b> to check in and load the car in time for the 09:20 sailing. Wightlink car ferry from Portsmouth (Gunwharf).</p>
             <div class="bnote">Feed &amp; change before boarding; baby-change on board and a calm crossing.</div>
           </div></div>
         </div>
@@ -330,7 +340,7 @@
           <div class="time">18:15<span class="dur">45 min</span></div>
           <div class="rail"><div class="card2">
             <h3>Ferry check-in &amp; wind-down <span class="tag plumt">Pit stop</span></h3>
-            <p>Load early, final change and feed so the trip home is calm.</p>
+            <p><b>Return check-in closes 18:30 (6:30 PM)</b> — be in the boarding lane before then. Load early, final change and feed so the trip home is calm.</p>
             <div class="bnote">Milk/snacks &amp; a comforter ready for the boat.</div>
           </div></div>
         </div>
@@ -348,6 +358,24 @@
 
     <!-- SIDE -->
     <div>
+      <div class="panel" style="margin-bottom:22px">
+        <h2>🧭 Tap to Navigate · Postcodes</h2>
+        <a class="navbtn" href="https://www.google.com/maps/dir/PO33+4EU/PO39+0JD/PO41+0YJ/PO33+4DS/PO30+2NB/PO33+4EU" target="_blank" rel="noopener">🚗 Open full driving loop in Maps</a>
+        <ul class="navlist">
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Wightlink+Portsmouth+Gunwharf+Ferry+Terminal+PO1+2LA" target="_blank" rel="noopener"><span class="pin">⛴</span>Portsmouth ferry (Gunwharf) · PO1 2LA<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Wightlink+Fishbourne+Ferry+Terminal+PO33+4EU" target="_blank" rel="noopener"><span class="pin">⛴</span>Fishbourne ferry terminal · PO33 4EU<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=The+Needles+Landmark+Attraction+PO39+0JD" target="_blank" rel="noopener"><span class="pin">🪨</span>The Needles · PO39 0JD<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Tapnell+Farm+Park+PO41+0YJ" target="_blank" rel="noopener"><span class="pin">🐐</span>Tapnell Farm Park · PO41 0YJ<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Isle+of+Wight+Pearl+PO30+4DD" target="_blank" rel="noopener"><span class="pin">🦪</span>Isle of Wight Pearl · PO30 4DD<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Ventnor+Botanic+Garden+PO38+1UL" target="_blank" rel="noopener"><span class="pin">🌿</span>Ventnor Botanic Garden · PO38 1UL<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Godshill+Model+Village+PO38+3HH" target="_blank" rel="noopener"><span class="pin">🏡</span>Godshill Model Village · PO38 3HH<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Shanklin+Old+Village+PO37+6AQ" target="_blank" rel="noopener"><span class="pin">🌊</span>Shanklin Old Village · PO37 6AQ<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Isle+of+Wight+Steam+Railway+Havenstreet+PO33+4DS" target="_blank" rel="noopener"><span class="pin">🚂</span>IW Steam Railway, Havenstreet · PO33 4DS<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Monkey+Haven+Newport+PO30+2NB" target="_blank" rel="noopener"><span class="pin">🐒</span>Monkey Haven · PO30 2NB<span class="arrow">›</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Osborne+House+East+Cowes+PO32+6JX" target="_blank" rel="noopener"><span class="pin">👑</span>Osborne House · PO32 6JX<span class="arrow">›</span></a></li>
+        </ul>
+      </div>
+
       <div class="panel photobox" style="margin-bottom:22px">
         <h2>📸 Nature Photo Spots</h2>
         <ul class="photolist">
